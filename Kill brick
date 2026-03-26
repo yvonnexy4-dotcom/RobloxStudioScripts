@@ -1,0 +1,16 @@
+local trapPart = script.Parent
+
+local function onTouch(otherPart)
+	-- Wir schauen, ob das, was den Block berührt hat, Teil eines Modells ist
+	local character = otherPart.Parent
+	-- Wir suchen nach dem "Humanoid"-Objekt (das Herzstück jedes Spielers)
+	local humanoid = character:FindFirstChildWhichIsA("Humanoid")
+
+	-- Wenn ein Humanoid gefunden wurde, setzen wir die Gesundheit auf 0
+	if humanoid then
+		humanoid.Health = 0
+	end
+end
+
+-- Das Event: Wenn etwas den Block berührt, führe die Funktion aus
+trapPart.Touched:Connect(onTouch)
